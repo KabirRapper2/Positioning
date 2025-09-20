@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Positioning</title>
+    <style>
+        .static {
+            position: static;
+            color: blue;
+        }
+
+        .relative {
+            position: relative;
+            color: rgb(33, 33, 255);
+        }
+
+        .absolute {
+            margin-top: 10px;
+            position: absolute;
+            color: rgb(72, 72, 255);
+            border: 2px solid blue;
+        }
+
+        .fixed {
+            margin-top: 10px;
+            position: fixed;
+            color: rgb(33, 33, 255);
+            gradient: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
+            border: 2px solid blue;
+        }
+
+        .sticky {
+            margin-top: 10px;
+            position: sticky;
+            color: blue;
+            border: 2px solid blue;
+        }
+
+        .transparent {
+            background-color: transparent;
+            color: blue;
+        }
+
+        .opacity_1 {
+            opacity: 1;
+            color: blue;
+        }
+
+        .opacity_0 {
+            opacity: 0.1;
+            color: blue;
+            box-shadow: 30px 30px 60px #000000, -30px -30px 60px #ffffff;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            gradient: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="static">Static</div>
+    <hr>
+    <div class="relative">Relative</div>
+    <hr>
+    <div class="absolute">Absolute</div>
+    <hr>
+    <div class="fixed">Fixed</div>
+    <hr>
+    <div class="sticky">Sticky</div>
+    <hr>
+    <div class="opacity_1">Opacity 1</div>
+    <hr>
+    <div class="opacity_0">Opacity 0</div>
+</body>
+
+</html>

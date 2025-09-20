@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Positioning — Minimal CSS</title>
+    <style>
+        /* Minimal CSS for demonstration */
+        body {
+            font-family: system-ui, Arial, sans-serif;
+            margin: 16px;
+            color: #111
+        }
+
+        .box {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background: #fff;
+            margin: 12px 0
+        }
+
+        .relative {
+            position: relative;
+            top: 6px;
+            left: 6px
+        }
+
+        .absolute-container {
+            position: relative;
+            height: 110px
+        }
+
+        .absolute {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            padding: 6px;
+            border: 1px solid #bbb
+        }
+
+        .sticky {
+            position: sticky;
+            top: 0;
+            padding: 8px;
+            border: 1px solid #bbb;
+            background: #fff
+        }
+
+        .fixed {
+            position: fixed;
+            right: 12px;
+            bottom: 12px;
+            padding: 8px;
+            border: 1px solid #bbb;
+            background: #fff
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Positioning — Minimal CSS</h1>
+
+    <div class="box">Static — normal flow</div>
+    <div class="box relative">Relative — nudged but still in flow</div>
+
+    <div class="absolute-container box">
+        Parent (position: relative)
+        <div class="absolute">Absolute — positioned inside parent</div>
+    </div>
+
+    <div class="box">
+        <div class="sticky">Sticky — sticks to top when scrolling</div>
+        <p style="margin-top:12px">Add more content below to scroll and see sticky behavior. Lorem ipsum dolor sit amet,
+            consectetur adipiscing elit. Sed non risus.</p>
+        <p>More text to enable scrolling.</p>
+    </div>
+
+    <div class="box fixed">Fixed — bottom-right of viewport</div>
+</body>
+
+</html>
