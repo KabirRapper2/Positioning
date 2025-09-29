@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Positioning — Playful CSS</title>
+</head>
+
+<style>
+    /* Playful design tokens */
+    :root {
+        --page-bg: #fff7ea;
+        --text: #2b2b2b;
+        --muted: #6b7280;
+        --surface: #fffefc;
+        --accent: #ff7aa2;
+        --border: rgba(0, 0, 0, 0.08);
+        --radius: 14px;
+        --gap: 18px;
+        --ui-font: 'Baloo 2', 'Patrick Hand', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    }
+
+    [data-theme="dark"] {
+        --page-bg: #0b1220;
+        --text: #e6eef8;
+        --muted: #9aa6bd;
+        --surface: #081021;
+        --accent: #7be2ff;
+        --border: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Kid mode: bright, crayon-y */
+    [data-theme="kid"] {
+        --page-bg: linear-gradient(135deg, #fff1f0, #fffbe6 50%, #e8fff7);
+        --text: #153b2b;
+        --muted: #5a6b6a;
+        --surface: #fffdf2;
+        --accent: #ffb86b;
+        --border: #ffd1a6;
+    }
+
+    /* Basic layout */
+    html,
+    body {
+        height: 100%
+    }
+
+    body {
+        background: var(--page-bg);
+        color: var(--text);
+        font-family: var(--ui-font);
+        line-height: 1.45;
+        -webkit-font-smoothing: antialiased;
+        margin: 0;
+        padding: 18px;
+    }
+
+    .container {
+        max-width: 920px;
+        margin: 28px auto;
+        padding: 0 18px
+    }
+
+    /* Controls (small chips) */
+    .controls {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: flex-end;
+        margin-bottom: 8px
+    }
+
+    .chip {
+        background: var(--surface);
+        border: 2px dashed var(--border);
+        padding: 8px 12px;
+        border-radius: 999px;
+        font-weight: 700;
+        color: var(--muted);
+        cursor: pointer;
+        box-shadow: 4px 6px 0 rgba(0, 0, 0, 0.03)
+    }
+
+    .chip--accent {
+        border-color: var(--accent);
+        color: var(--text);
+        background: linear-gradient(90deg, #fff, #fff7e8)
+    }
+
+    /* "Kid" box styles: doodles, bright paddings */
+    .box {
+</style>
+padding: 14px;
+border: 3px dashed var(--border);
+border-radius: var(--radius);
+background: var(--surface);
+margin: 14px 0;
+box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.04);
+}
+
+/* Slight tilt & scribble look in kid mode */
+[data-theme="kid"] .box {
+transform: rotate(-1.5deg);
+transition: transform 160ms;
+}
+
+[data-theme="kid"] .box:hover {
+transform: rotate(1.5deg) translateY(-4px);
+}
+
+h1 {
+font-size: 2rem;
+margin: 6px 0 12px;
+letter-spacing: 0.5px
+}
+
+.muted {
+color: var(--muted);
+font-size: 0.95rem
+}
+
+/* Positioning examples keep original names but with playful spacing */
+.relative {
+position: relative;
+top: 8px;
+left: 8px;
+border-style: dotted
+}
+
+.absolute-container {
+position: relative;
+height: 120px
+}
+
+.absolute {
+position: absolute;
+top: 10px;
+right: 10px;
+padding: 8px;
+border: 2px solid var(--border);
+background: linear-gradient(180deg, #fff, #fffef8)
+}
+
+.sticky {
+position: sticky;
+top: 0;
+padding: 10px;
+border: 2px dashed var(--border);
+background: var(--surface)
+}
+
+.fixed {
+position: fixed;
+right: 16px;
+bottom: 16px;
+padding: 10px;
+border: 2px dashed var(--border);
+background: var(--surface)
+}
+
+/* Tiny playful helper: emoji label */
+
+.label-emoji{font-size:1.05rem;margin-right:8px} top: 6px;
+left: 6px
+}
+
+.absolute-container {
+position: relative;
+height: 110px
+}
+
+.absolute {
+position: absolute;
+top: 8px;
+right: 8px;
+padding: 6px;
+border: 1px solid #bbb
+}
+
+.sticky {
+position: sticky;
+top: 0;
+padding: 8px;
+border: 1px solid #bbb;
+background: #fff
+}
+
+.fixed {
+position: fixed;
+right: 12px;
+bottom: 12px;
+padding: 8px;
+border: 1px solid #bbb;
+background: #fff
+}
+</style>
+</head>
+
+<body>
+    <h1>Positioning — Minimal CSS</h1>
+
+    <div class="box">Static — normal flow</div>
+    <div class="box relative">Relative — nudged but still in flow</div>
+
+    <div class="absolute-container box">
+        Parent (position: relative)
+        <div class="absolute">Absolute — positioned inside parent</div>
+    </div>
+
+    <div class="box">
+        <div class="sticky">Sticky — sticks to top when scrolling</div>
+        <p style="margin-top:12px">Add more content below to scroll and see sticky behavior. Lorem ipsum dolor sit
+            amet,
+            consectetur adipiscing elit. Sed non risus.</p>
+        <p>More text to enable scrolling.</p>
+    </div>
+
+    <div class="box fixed">Fixed — bottom-right of viewport</div>
+</body>
+
+</html>
